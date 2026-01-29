@@ -1,0 +1,73 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --background: #0d1117;
+  --foreground: #e6edf3;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+.card {
+  background: #161b22;
+  border-color: #30363d;
+}
+
+.card-title {
+  color: #e6edf3;
+}
+
+.card-text {
+  color: #8b949e;
+}
+
+.bg-dark {
+  background-color: #0d1117 !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(230, 237, 243, 0.9);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #fff;
+}
+
+.page-link {
+  background-color: #161b22;
+  border-color: #30363d;
+  color: #e6edf3;
+}
+
+.page-link:hover {
+  background-color: #21262d;
+  border-color: #30363d;
+  color: #fff;
+}
+
+.page-item.active .page-link {
+  background-color: #238636;
+  border-color: #238636;
+}
+
+.page-item.disabled .page-link {
+  background-color: #21262d;
+  color: #8b949e;
+}
+
+.form-control, .form-control:focus {
+  background-color: #0d1117;
+  border-color: #30363d;
+  color: #e6edf3;
+}
+
+.form-control::placeholder {
+  color: #8b949e;
+}
+
+.badge.bg-secondary {
+  background-color: #21262d !important;
+}
