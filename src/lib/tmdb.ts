@@ -5,8 +5,8 @@ const IMAGE_BASE = "https://image.tmdb.org/t/p";
 const TMDB_MAX_PAGE = 500;
 
 function getApiKey(): string {
-  const key = process.env.NEXT_PUBLIC_TMDB_API_KEY;
-  if (!key) throw new Error("NEXT_PUBLIC_TMDB_API_KEY is not set");
+  const key = process.env.TMDB_API_KEY;
+  if (!key) throw new Error("TMDB_API_KEY is not set");
   return key;
 }
 

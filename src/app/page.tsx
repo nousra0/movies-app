@@ -14,7 +14,7 @@ export default async function HomePage() {
     return (
       <div className="container text-center py-5">
         <div className="alert alert-api mx-auto" style={{ maxWidth: "32rem" }}>
-          <strong>API key required.</strong> Add <code>NEXT_PUBLIC_TMDB_API_KEY</code> to <code>.env.local</code> (see <code>.env.local.example</code>). Get a free API key at{" "}
+          <strong>API key required.</strong> Add <code>TMDB_API_KEY</code> to <code>.env.local</code> (see <code>.env.local.example</code>). Get a free API key at{" "}
           <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">themoviedb.org</a>.
         </div>
       </div>
