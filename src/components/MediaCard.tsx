@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { posterUrl } from "@/lib/tmdb";
 import type { MovieResult, TvResult } from "@/types/tmdb";
@@ -13,31 +12,33 @@ interface MediaCardProps {
 
 export default function MediaCard({ item, type }: MediaCardProps) {
   const title = isMovie(item) ? item.title : item.name;
-  const date = isMovie(item) ? item.release_date : item.first_air_date;
+  const dateStr = isMovie(item) ? item.release_date : item.first_air_date;
+  const year = dateStr && dateStr.length >= 4 ? dateStr.slice(0, 4) : "—";
   const href = type === "movie" ? `/movie/${item.id}` : `/tv/${item.id}`;
+  const posterSrc = posterUrl(item.poster_path);
 
   return (
-    <div className="card h-100 shadow-sm">
-      <Link href={href} className="text-decoration-none">
-        <div className="position-relative" style={{ aspectRatio: "2/3" }}>
-          <Image
-            src={posterUrl(item.poster_path)}
+    <article className="media-card card border-0">
+      <Link href={href} className="text-decoration-none text-reset d-block h-100">
+        <div className="card-poster">
+          <img
+            src={posterSrc}
             alt={title}
-            fill
-            className="card-img-top object-fit-cover"
-            sizes="(max-width: 576px) 50vw, (max-width: 992px) 33vw, 20vw"
+            loading="lazy"
+            decoding="async"
           />
-          <span className="position-absolute top-0 end-0 badge bg-warning text-dark m-2">
-            {item.vote_average.toFixed(1)} ★
-          </span>
+          <span className="rating-badge">★ {item.vote_average.toFixed(1)}</span>
+          <div className="overlay">
+            <span>View details</span>
+          </div>
         </div>
         <div className="card-body">
-          <h5 className="card-title text-truncate">{title}</h5>
-          <p className="card-text small text-secondary mb-0">
-            {date ? new Date(date).getFullYear() : "—"} · {type === "movie" ? "Movie" : "TV"}
+          <h3 className="card-title">{title}</h3>
+          <p className="card-meta mb-0">
+            {year} · {type === "movie" ? "Movie" : "TV"}
           </p>
         </div>
       </Link>
-    </div>
+    </article>
   );
 }

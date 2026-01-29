@@ -4,8 +4,8 @@ import Navbar from "@/components/Navbar";
 import BootstrapClient from "@/components/BootstrapClient";
 
 export const metadata: Metadata = {
-  title: "Movie & Series App",
-  description: "Browse movies and TV series powered by TMDB",
+  title: "CineVerse — Movies & Series",
+  description: "Discover movies and TV series. Powered by TMDB.",
 };
 
 export default function RootLayout({
@@ -14,11 +14,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-bs-theme="dark">
-      <body>
+    <html lang="en" data-bs-theme="dark" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <BootstrapClient />
         <Navbar />
-        <main className="container-fluid py-4">{children}</main>
+        <main className="container-fluid px-3 px-md-4 py-4 py-lg-5">{children}</main>
       </body>
     </html>
   );

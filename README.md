@@ -27,7 +27,7 @@ cp .env.local.example .env.local
 Edit `.env.local` and set your API key:
 
 ```
-NEXT_PUBLIC_TMDB_API_KEY=your_api_key_here
+NEXT_PUBLIC_TMDB_API_KEY=a3d5dcee7c273d8e5f8a156b6fe6c794
 ```
 
 ### 3. Install and run
